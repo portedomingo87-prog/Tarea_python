@@ -1,13 +1,16 @@
 """Sistema de compra en una tienda"""
 
 #Datos del cliente
-name = input("Deme su Nomble: ")
+name = input("Deme su Nomble: ").capitalize()
 edad = int(input("Deme su edad: "))
 
+#verificando si el cliente es mayor o menor de edad
 if edad >= 18:
-    print("Puede pasar")
+    print("Puede pasar...")
+    print("Eres mayor de edad")
 else:
     print("No puede pasar")
+    print("Eres menor de edad")
 
 #productos
 productos = {
@@ -20,10 +23,12 @@ productos = {
 }
 
 #productos disponibres
-print("---productos disponibles---")
+print("-----productos disponibles-----")
 
 for producto, precio in productos.items():
-    print(producto, "-", "$", precio)
+    print(f"{producto} -- ${precio}")
+
+print("-------------------------------")
 
 #Elegir producto
 producto = input("Ingrese el producto que desea comprar: ").lower()
@@ -32,19 +37,13 @@ cantidad = int(input("Ingrese la cantidad: "))
 #verificar producto
 
 if producto in productos:
-    print("producto: disponible")
+    print("producto: disponible gracias por la compra.")
     precio = productos[producto]
     subtotal = precio * cantidad
 
-    print("Precio:", precio)
-    print("Cantidad:", cantidad)
-    print("Subtotal: RD$", subtotal)
-
-#verificando si el cliente es mayor o menor de edad
-    if edad >= 18:
-        print("Es mayor de edad")
-    else:
-        print("Es menor de edad")
+    print(f"Precio: ${precio}")
+    print(f"Cantidad: {cantidad}")
+    print(f"Subtotal: RD${subtotal}")
 
  #Descuento del 10% si ases una compla mayor de 5000
     if subtotal >= 5000:
@@ -54,18 +53,18 @@ if producto in productos:
 
     total = subtotal - DESCUENTO
 
-    print("-----Resumen de la compra-----")
+    print("------Resumen de la compra------")
 
-    print("Cliente:", name)
-    print("Edad:", edad)
-    print("Producto:", producto)
-    print("Cantidad:", cantidad)
-    print("Precio unitario: RD$", precio)
-    print("Subtotal: RD$", subtotal)
-    print("Descuento: RD$", DESCUENTO)
-    print("Total: RD$", total)
+    print(f"Cliente: {name}")
+    print(f"Edad: {edad}")
+    print(f"Producto: {producto}")
+    print(f"Cantidad: {cantidad}")
+    print(f"Precio unitario: RD${precio}")
+    print(f"Subtotal: RD${subtotal}")
+    print(f"Descuento: RD${DESCUENTO}")
+    print(f"Total: RD${total}")
 
     print("Gracias por su compra,", name)
 
 else:
-    print("error: no disponible")
+    print("Error: producto no disponible")
