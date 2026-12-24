@@ -1,16 +1,20 @@
 """Sistema de compra en una tienda"""
 
+print("========================================")
+
 #Datos del cliente
-name = input("Deme su Nomble: ").capitalize()
+name = input("Deme su Nombre: ").capitalize()
 edad = int(input("Deme su edad: "))
 
 #verificando si el cliente es mayor o menor de edad
 if edad >= 18:
-    print("Puede pasar...")
+    print("Puedes pasar...")
     print("Eres mayor de edad")
 else:
-    print("No puede pasar")
+    print("No puedes pasar")
     print("Eres menor de edad")
+    print("========================================")
+    exit()
 
 #productos
 productos = {
@@ -23,24 +27,25 @@ productos = {
 }
 
 #productos disponibres
-print("-----productos disponibles-----")
+print("------productos disponibles------")
 
 for producto, precio in productos.items():
     print(f"{producto} -- ${precio}")
 
-print("-------------------------------")
+print("---------------------------------")
 
 #Elegir producto
 producto = input("Ingrese el producto que desea comprar: ").lower()
 cantidad = int(input("Ingrese la cantidad: "))
+print("---------------------------------")
 
 #verificar producto
 
 if producto in productos:
-    print("producto: disponible gracias por la compra.")
     precio = productos[producto]
     subtotal = precio * cantidad
 
+    print(f"producto: {producto}")
     print(f"Precio: ${precio}")
     print(f"Cantidad: {cantidad}")
     print(f"Subtotal: RD${subtotal}")
@@ -53,7 +58,7 @@ if producto in productos:
 
     total = subtotal - DESCUENTO
 
-    print("------Resumen de la compra------")
+    print("-------Resumen de la compra-------")
 
     print(f"Cliente: {name}")
     print(f"Edad: {edad}")
@@ -68,3 +73,5 @@ if producto in productos:
 
 else:
     print("Error: producto no disponible")
+
+print("========================================")
